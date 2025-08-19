@@ -1,0 +1,1541 @@
+Terminals unused in grammar
+
+    SCALAR
+
+
+Grammar
+
+    0 $accept: program $end
+
+    1 program: program element
+    2        | ε
+
+    3 element: declaration
+    4        | statement
+    5        | auxiliary_block
+
+    6 auxiliary_block: AUXCODE_START AUX_TEXT AUXCODE_END
+
+    7 declaration: VECTOR IDENTIFIER '=' vector_literal ';'
+
+    8 vector_literal: '[' expression ',' expression ',' expression ']'
+
+    9 statement: assignment
+   10          | set_color
+   11          | draw_vector
+   12          | if_statement
+   13          | while_statement
+   14          | visualization
+   15          | function_call
+   16          | for_statement
+
+   17 statement_list: statement
+   18               | statement_list statement
+
+   19 assignment: IDENTIFIER '=' expression ';'
+
+   20 set_color: SET_COLOR '(' expression ',' expression ',' expression ')' ';'
+
+   21 draw_vector: DRAW_VECTOR '(' IDENTIFIER ')' ';'
+
+   22 $@1: ε
+
+   23 $@2: ε
+
+   24 if_statement: IF '(' expression ')' '{' $@1 program '}' ELSE '{' $@2 program '}'
+
+   25 while_statement: WHILE '(' expression ')' '{' program '}'
+
+   26 visualization: AVERAGE '(' IDENTIFIER ')' ';'
+   27              | MAX '(' IDENTIFIER ')' ';'
+   28              | MIN '(' IDENTIFIER ')' ';'
+   29              | HISTOGRAM '(' IDENTIFIER ')' ';'
+   30              | PLOT '(' IDENTIFIER ')' ';'
+
+   31 function_call: IDENTIFIER '(' expression_list ')' ';'
+   32              | CROSS '(' IDENTIFIER ',' IDENTIFIER ')' ';'
+
+   33 $@3: ε
+
+   34 for_statement: FOR '(' assignment expression ';' assignment ')' '{' $@3 statement_list '}'
+
+   35 expression: expression '+' expression
+   36           | expression '-' expression
+   37           | expression '*' expression
+   38           | expression '/' expression
+   39           | '-' expression
+   40           | NUMBER
+   41           | IDENTIFIER
+   42           | expression '.' expression
+
+   43 expression_list: expression
+   44                | expression_list ',' expression
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '(' (40) 20 21 24 25 26 27 28 29 30 31 32 34
+    ')' (41) 20 21 24 25 26 27 28 29 30 31 32 34
+    '*' (42) 37
+    '+' (43) 35
+    ',' (44) 8 20 32 44
+    '-' (45) 36 39
+    '.' (46) 42
+    '/' (47) 38
+    ';' (59) 7 19 20 21 26 27 28 29 30 31 32 34
+    '=' (61) 7 19
+    '[' (91) 8
+    ']' (93) 8
+    '{' (123) 24 25 34
+    '}' (125) 24 25 34
+    error (256)
+    IDENTIFIER <str> (258) 7 19 21 26 27 28 29 30 31 32 41
+    NUMBER <fval> (259) 40
+    SCALAR (260)
+    VECTOR (261) 7
+    SET_COLOR (262) 20
+    DRAW_VECTOR (263) 21
+    AUXCODE_START (264) 6
+    AUXCODE_END (265) 6
+    AUX_TEXT <str> (266) 6
+    CROSS (267) 32
+    FOR (268) 34
+    UMINUS (269)
+    IF (270) 24
+    ELSE (271) 24
+    WHILE (272) 25
+    AVERAGE (273) 26
+    MAX (274) 27
+    MIN (275) 28
+    HISTOGRAM (276) 29
+    PLOT (277) 30
+
+
+Nonterminals, with rules where they appear
+
+    $accept (37)
+        on left: 0
+    program (38)
+        on left: 1 2
+        on right: 0 1 24 25
+    element (39)
+        on left: 3 4 5
+        on right: 1
+    auxiliary_block (40)
+        on left: 6
+        on right: 5
+    declaration (41)
+        on left: 7
+        on right: 3
+    vector_literal <vec> (42)
+        on left: 8
+        on right: 7
+    statement (43)
+        on left: 9 10 11 12 13 14 15 16
+        on right: 4 17 18
+    statement_list (44)
+        on left: 17 18
+        on right: 18 34
+    assignment <sym> (45)
+        on left: 19
+        on right: 9 34
+    set_color (46)
+        on left: 20
+        on right: 10
+    draw_vector (47)
+        on left: 21
+        on right: 11
+    if_statement (48)
+        on left: 24
+        on right: 12
+    $@1 (49)
+        on left: 22
+        on right: 24
+    $@2 (50)
+        on left: 23
+        on right: 24
+    while_statement (51)
+        on left: 25
+        on right: 13
+    visualization (52)
+        on left: 26 27 28 29 30
+        on right: 14
+    function_call (53)
+        on left: 31 32
+        on right: 15
+    for_statement (54)
+        on left: 34
+        on right: 16
+    $@3 (55)
+        on left: 33
+        on right: 34
+    expression <str> (56)
+        on left: 35 36 37 38 39 40 41 42
+        on right: 8 19 20 24 25 34 35 36 37 38 39 42 43 44
+    expression_list <flist> (57)
+        on left: 43 44
+        on right: 31 44
+
+
+State 0
+
+    0 $accept: • program $end
+
+    $default  reduce using rule 2 (program)
+
+    program  go to state 1
+
+
+State 1
+
+    0 $accept: program • $end
+    1 program: program • element
+
+    $end           shift, and go to state 2
+    IDENTIFIER     shift, and go to state 3
+    VECTOR         shift, and go to state 4
+    SET_COLOR      shift, and go to state 5
+    DRAW_VECTOR    shift, and go to state 6
+    AUXCODE_START  shift, and go to state 7
+    CROSS          shift, and go to state 8
+    FOR            shift, and go to state 9
+    IF             shift, and go to state 10
+    WHILE          shift, and go to state 11
+    AVERAGE        shift, and go to state 12
+    MAX            shift, and go to state 13
+    MIN            shift, and go to state 14
+    HISTOGRAM      shift, and go to state 15
+    PLOT           shift, and go to state 16
+
+    element          go to state 17
+    auxiliary_block  go to state 18
+    declaration      go to state 19
+    statement        go to state 20
+    assignment       go to state 21
+    set_color        go to state 22
+    draw_vector      go to state 23
+    if_statement     go to state 24
+    while_statement  go to state 25
+    visualization    go to state 26
+    function_call    go to state 27
+    for_statement    go to state 28
+
+
+State 2
+
+    0 $accept: program $end •
+
+    $default  accept
+
+
+State 3
+
+   19 assignment: IDENTIFIER • '=' expression ';'
+   31 function_call: IDENTIFIER • '(' expression_list ')' ';'
+
+    '='  shift, and go to state 29
+    '('  shift, and go to state 30
+
+
+State 4
+
+    7 declaration: VECTOR • IDENTIFIER '=' vector_literal ';'
+
+    IDENTIFIER  shift, and go to state 31
+
+
+State 5
+
+   20 set_color: SET_COLOR • '(' expression ',' expression ',' expression ')' ';'
+
+    '('  shift, and go to state 32
+
+
+State 6
+
+   21 draw_vector: DRAW_VECTOR • '(' IDENTIFIER ')' ';'
+
+    '('  shift, and go to state 33
+
+
+State 7
+
+    6 auxiliary_block: AUXCODE_START • AUX_TEXT AUXCODE_END
+
+    AUX_TEXT  shift, and go to state 34
+
+
+State 8
+
+   32 function_call: CROSS • '(' IDENTIFIER ',' IDENTIFIER ')' ';'
+
+    '('  shift, and go to state 35
+
+
+State 9
+
+   34 for_statement: FOR • '(' assignment expression ';' assignment ')' '{' $@3 statement_list '}'
+
+    '('  shift, and go to state 36
+
+
+State 10
+
+   24 if_statement: IF • '(' expression ')' '{' $@1 program '}' ELSE '{' $@2 program '}'
+
+    '('  shift, and go to state 37
+
+
+State 11
+
+   25 while_statement: WHILE • '(' expression ')' '{' program '}'
+
+    '('  shift, and go to state 38
+
+
+State 12
+
+   26 visualization: AVERAGE • '(' IDENTIFIER ')' ';'
+
+    '('  shift, and go to state 39
+
+
+State 13
+
+   27 visualization: MAX • '(' IDENTIFIER ')' ';'
+
+    '('  shift, and go to state 40
+
+
+State 14
+
+   28 visualization: MIN • '(' IDENTIFIER ')' ';'
+
+    '('  shift, and go to state 41
+
+
+State 15
+
+   29 visualization: HISTOGRAM • '(' IDENTIFIER ')' ';'
+
+    '('  shift, and go to state 42
+
+
+State 16
+
+   30 visualization: PLOT • '(' IDENTIFIER ')' ';'
+
+    '('  shift, and go to state 43
+
+
+State 17
+
+    1 program: program element •
+
+    $default  reduce using rule 1 (program)
+
+
+State 18
+
+    5 element: auxiliary_block •
+
+    $default  reduce using rule 5 (element)
+
+
+State 19
+
+    3 element: declaration •
+
+    $default  reduce using rule 3 (element)
+
+
+State 20
+
+    4 element: statement •
+
+    $default  reduce using rule 4 (element)
+
+
+State 21
+
+    9 statement: assignment •
+
+    $default  reduce using rule 9 (statement)
+
+
+State 22
+
+   10 statement: set_color •
+
+    $default  reduce using rule 10 (statement)
+
+
+State 23
+
+   11 statement: draw_vector •
+
+    $default  reduce using rule 11 (statement)
+
+
+State 24
+
+   12 statement: if_statement •
+
+    $default  reduce using rule 12 (statement)
+
+
+State 25
+
+   13 statement: while_statement •
+
+    $default  reduce using rule 13 (statement)
+
+
+State 26
+
+   14 statement: visualization •
+
+    $default  reduce using rule 14 (statement)
+
+
+State 27
+
+   15 statement: function_call •
+
+    $default  reduce using rule 15 (statement)
+
+
+State 28
+
+   16 statement: for_statement •
+
+    $default  reduce using rule 16 (statement)
+
+
+State 29
+
+   19 assignment: IDENTIFIER '=' • expression ';'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 47
+
+
+State 30
+
+   31 function_call: IDENTIFIER '(' • expression_list ')' ';'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression       go to state 48
+    expression_list  go to state 49
+
+
+State 31
+
+    7 declaration: VECTOR IDENTIFIER • '=' vector_literal ';'
+
+    '='  shift, and go to state 50
+
+
+State 32
+
+   20 set_color: SET_COLOR '(' • expression ',' expression ',' expression ')' ';'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 51
+
+
+State 33
+
+   21 draw_vector: DRAW_VECTOR '(' • IDENTIFIER ')' ';'
+
+    IDENTIFIER  shift, and go to state 52
+
+
+State 34
+
+    6 auxiliary_block: AUXCODE_START AUX_TEXT • AUXCODE_END
+
+    AUXCODE_END  shift, and go to state 53
+
+
+State 35
+
+   32 function_call: CROSS '(' • IDENTIFIER ',' IDENTIFIER ')' ';'
+
+    IDENTIFIER  shift, and go to state 54
+
+
+State 36
+
+   34 for_statement: FOR '(' • assignment expression ';' assignment ')' '{' $@3 statement_list '}'
+
+    IDENTIFIER  shift, and go to state 55
+
+    assignment  go to state 56
+
+
+State 37
+
+   24 if_statement: IF '(' • expression ')' '{' $@1 program '}' ELSE '{' $@2 program '}'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 57
+
+
+State 38
+
+   25 while_statement: WHILE '(' • expression ')' '{' program '}'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 58
+
+
+State 39
+
+   26 visualization: AVERAGE '(' • IDENTIFIER ')' ';'
+
+    IDENTIFIER  shift, and go to state 59
+
+
+State 40
+
+   27 visualization: MAX '(' • IDENTIFIER ')' ';'
+
+    IDENTIFIER  shift, and go to state 60
+
+
+State 41
+
+   28 visualization: MIN '(' • IDENTIFIER ')' ';'
+
+    IDENTIFIER  shift, and go to state 61
+
+
+State 42
+
+   29 visualization: HISTOGRAM '(' • IDENTIFIER ')' ';'
+
+    IDENTIFIER  shift, and go to state 62
+
+
+State 43
+
+   30 visualization: PLOT '(' • IDENTIFIER ')' ';'
+
+    IDENTIFIER  shift, and go to state 63
+
+
+State 44
+
+   41 expression: IDENTIFIER •
+
+    $default  reduce using rule 41 (expression)
+
+
+State 45
+
+   40 expression: NUMBER •
+
+    $default  reduce using rule 40 (expression)
+
+
+State 46
+
+   39 expression: '-' • expression
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 64
+
+
+State 47
+
+   19 assignment: IDENTIFIER '=' expression • ';'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ';'  shift, and go to state 70
+
+
+State 48
+
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+   43 expression_list: expression •
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+
+    $default  reduce using rule 43 (expression_list)
+
+
+State 49
+
+   31 function_call: IDENTIFIER '(' expression_list • ')' ';'
+   44 expression_list: expression_list • ',' expression
+
+    ','  shift, and go to state 71
+    ')'  shift, and go to state 72
+
+
+State 50
+
+    7 declaration: VECTOR IDENTIFIER '=' • vector_literal ';'
+
+    '['  shift, and go to state 73
+
+    vector_literal  go to state 74
+
+
+State 51
+
+   20 set_color: SET_COLOR '(' expression • ',' expression ',' expression ')' ';'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ','  shift, and go to state 75
+
+
+State 52
+
+   21 draw_vector: DRAW_VECTOR '(' IDENTIFIER • ')' ';'
+
+    ')'  shift, and go to state 76
+
+
+State 53
+
+    6 auxiliary_block: AUXCODE_START AUX_TEXT AUXCODE_END •
+
+    $default  reduce using rule 6 (auxiliary_block)
+
+
+State 54
+
+   32 function_call: CROSS '(' IDENTIFIER • ',' IDENTIFIER ')' ';'
+
+    ','  shift, and go to state 77
+
+
+State 55
+
+   19 assignment: IDENTIFIER • '=' expression ';'
+
+    '='  shift, and go to state 29
+
+
+State 56
+
+   34 for_statement: FOR '(' assignment • expression ';' assignment ')' '{' $@3 statement_list '}'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 78
+
+
+State 57
+
+   24 if_statement: IF '(' expression • ')' '{' $@1 program '}' ELSE '{' $@2 program '}'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ')'  shift, and go to state 79
+
+
+State 58
+
+   25 while_statement: WHILE '(' expression • ')' '{' program '}'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ')'  shift, and go to state 80
+
+
+State 59
+
+   26 visualization: AVERAGE '(' IDENTIFIER • ')' ';'
+
+    ')'  shift, and go to state 81
+
+
+State 60
+
+   27 visualization: MAX '(' IDENTIFIER • ')' ';'
+
+    ')'  shift, and go to state 82
+
+
+State 61
+
+   28 visualization: MIN '(' IDENTIFIER • ')' ';'
+
+    ')'  shift, and go to state 83
+
+
+State 62
+
+   29 visualization: HISTOGRAM '(' IDENTIFIER • ')' ';'
+
+    ')'  shift, and go to state 84
+
+
+State 63
+
+   30 visualization: PLOT '(' IDENTIFIER • ')' ';'
+
+    ')'  shift, and go to state 85
+
+
+State 64
+
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   39           | '-' expression •
+   42           | expression • '.' expression
+
+    $default  reduce using rule 39 (expression)
+
+
+State 65
+
+   35 expression: expression '+' • expression
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 86
+
+
+State 66
+
+   36 expression: expression '-' • expression
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 87
+
+
+State 67
+
+   37 expression: expression '*' • expression
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 88
+
+
+State 68
+
+   38 expression: expression '/' • expression
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 89
+
+
+State 69
+
+   42 expression: expression '.' • expression
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 90
+
+
+State 70
+
+   19 assignment: IDENTIFIER '=' expression ';' •
+
+    $default  reduce using rule 19 (assignment)
+
+
+State 71
+
+   44 expression_list: expression_list ',' • expression
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 91
+
+
+State 72
+
+   31 function_call: IDENTIFIER '(' expression_list ')' • ';'
+
+    ';'  shift, and go to state 92
+
+
+State 73
+
+    8 vector_literal: '[' • expression ',' expression ',' expression ']'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 93
+
+
+State 74
+
+    7 declaration: VECTOR IDENTIFIER '=' vector_literal • ';'
+
+    ';'  shift, and go to state 94
+
+
+State 75
+
+   20 set_color: SET_COLOR '(' expression ',' • expression ',' expression ')' ';'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 95
+
+
+State 76
+
+   21 draw_vector: DRAW_VECTOR '(' IDENTIFIER ')' • ';'
+
+    ';'  shift, and go to state 96
+
+
+State 77
+
+   32 function_call: CROSS '(' IDENTIFIER ',' • IDENTIFIER ')' ';'
+
+    IDENTIFIER  shift, and go to state 97
+
+
+State 78
+
+   34 for_statement: FOR '(' assignment expression • ';' assignment ')' '{' $@3 statement_list '}'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ';'  shift, and go to state 98
+
+
+State 79
+
+   24 if_statement: IF '(' expression ')' • '{' $@1 program '}' ELSE '{' $@2 program '}'
+
+    '{'  shift, and go to state 99
+
+
+State 80
+
+   25 while_statement: WHILE '(' expression ')' • '{' program '}'
+
+    '{'  shift, and go to state 100
+
+
+State 81
+
+   26 visualization: AVERAGE '(' IDENTIFIER ')' • ';'
+
+    ';'  shift, and go to state 101
+
+
+State 82
+
+   27 visualization: MAX '(' IDENTIFIER ')' • ';'
+
+    ';'  shift, and go to state 102
+
+
+State 83
+
+   28 visualization: MIN '(' IDENTIFIER ')' • ';'
+
+    ';'  shift, and go to state 103
+
+
+State 84
+
+   29 visualization: HISTOGRAM '(' IDENTIFIER ')' • ';'
+
+    ';'  shift, and go to state 104
+
+
+State 85
+
+   30 visualization: PLOT '(' IDENTIFIER ')' • ';'
+
+    ';'  shift, and go to state 105
+
+
+State 86
+
+   35 expression: expression • '+' expression
+   35           | expression '+' expression •
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+
+    $default  reduce using rule 35 (expression)
+
+
+State 87
+
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   36           | expression '-' expression •
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+
+    $default  reduce using rule 36 (expression)
+
+
+State 88
+
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   37           | expression '*' expression •
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '.'  shift, and go to state 69
+
+    $default  reduce using rule 37 (expression)
+
+
+State 89
+
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   38           | expression '/' expression •
+   42           | expression • '.' expression
+
+    '.'  shift, and go to state 69
+
+    $default  reduce using rule 38 (expression)
+
+
+State 90
+
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+   42           | expression '.' expression •
+
+    $default  reduce using rule 42 (expression)
+
+
+State 91
+
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+   44 expression_list: expression_list ',' expression •
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+
+    $default  reduce using rule 44 (expression_list)
+
+
+State 92
+
+   31 function_call: IDENTIFIER '(' expression_list ')' ';' •
+
+    $default  reduce using rule 31 (function_call)
+
+
+State 93
+
+    8 vector_literal: '[' expression • ',' expression ',' expression ']'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ','  shift, and go to state 106
+
+
+State 94
+
+    7 declaration: VECTOR IDENTIFIER '=' vector_literal ';' •
+
+    $default  reduce using rule 7 (declaration)
+
+
+State 95
+
+   20 set_color: SET_COLOR '(' expression ',' expression • ',' expression ')' ';'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ','  shift, and go to state 107
+
+
+State 96
+
+   21 draw_vector: DRAW_VECTOR '(' IDENTIFIER ')' ';' •
+
+    $default  reduce using rule 21 (draw_vector)
+
+
+State 97
+
+   32 function_call: CROSS '(' IDENTIFIER ',' IDENTIFIER • ')' ';'
+
+    ')'  shift, and go to state 108
+
+
+State 98
+
+   34 for_statement: FOR '(' assignment expression ';' • assignment ')' '{' $@3 statement_list '}'
+
+    IDENTIFIER  shift, and go to state 55
+
+    assignment  go to state 109
+
+
+State 99
+
+   24 if_statement: IF '(' expression ')' '{' • $@1 program '}' ELSE '{' $@2 program '}'
+
+    $default  reduce using rule 22 ($@1)
+
+    $@1  go to state 110
+
+
+State 100
+
+   25 while_statement: WHILE '(' expression ')' '{' • program '}'
+
+    $default  reduce using rule 2 (program)
+
+    program  go to state 111
+
+
+State 101
+
+   26 visualization: AVERAGE '(' IDENTIFIER ')' ';' •
+
+    $default  reduce using rule 26 (visualization)
+
+
+State 102
+
+   27 visualization: MAX '(' IDENTIFIER ')' ';' •
+
+    $default  reduce using rule 27 (visualization)
+
+
+State 103
+
+   28 visualization: MIN '(' IDENTIFIER ')' ';' •
+
+    $default  reduce using rule 28 (visualization)
+
+
+State 104
+
+   29 visualization: HISTOGRAM '(' IDENTIFIER ')' ';' •
+
+    $default  reduce using rule 29 (visualization)
+
+
+State 105
+
+   30 visualization: PLOT '(' IDENTIFIER ')' ';' •
+
+    $default  reduce using rule 30 (visualization)
+
+
+State 106
+
+    8 vector_literal: '[' expression ',' • expression ',' expression ']'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 112
+
+
+State 107
+
+   20 set_color: SET_COLOR '(' expression ',' expression ',' • expression ')' ';'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 113
+
+
+State 108
+
+   32 function_call: CROSS '(' IDENTIFIER ',' IDENTIFIER ')' • ';'
+
+    ';'  shift, and go to state 114
+
+
+State 109
+
+   34 for_statement: FOR '(' assignment expression ';' assignment • ')' '{' $@3 statement_list '}'
+
+    ')'  shift, and go to state 115
+
+
+State 110
+
+   24 if_statement: IF '(' expression ')' '{' $@1 • program '}' ELSE '{' $@2 program '}'
+
+    $default  reduce using rule 2 (program)
+
+    program  go to state 116
+
+
+State 111
+
+    1 program: program • element
+   25 while_statement: WHILE '(' expression ')' '{' program • '}'
+
+    IDENTIFIER     shift, and go to state 3
+    VECTOR         shift, and go to state 4
+    SET_COLOR      shift, and go to state 5
+    DRAW_VECTOR    shift, and go to state 6
+    AUXCODE_START  shift, and go to state 7
+    CROSS          shift, and go to state 8
+    FOR            shift, and go to state 9
+    IF             shift, and go to state 10
+    WHILE          shift, and go to state 11
+    AVERAGE        shift, and go to state 12
+    MAX            shift, and go to state 13
+    MIN            shift, and go to state 14
+    HISTOGRAM      shift, and go to state 15
+    PLOT           shift, and go to state 16
+    '}'            shift, and go to state 117
+
+    element          go to state 17
+    auxiliary_block  go to state 18
+    declaration      go to state 19
+    statement        go to state 20
+    assignment       go to state 21
+    set_color        go to state 22
+    draw_vector      go to state 23
+    if_statement     go to state 24
+    while_statement  go to state 25
+    visualization    go to state 26
+    function_call    go to state 27
+    for_statement    go to state 28
+
+
+State 112
+
+    8 vector_literal: '[' expression ',' expression • ',' expression ']'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ','  shift, and go to state 118
+
+
+State 113
+
+   20 set_color: SET_COLOR '(' expression ',' expression ',' expression • ')' ';'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ')'  shift, and go to state 119
+
+
+State 114
+
+   32 function_call: CROSS '(' IDENTIFIER ',' IDENTIFIER ')' ';' •
+
+    $default  reduce using rule 32 (function_call)
+
+
+State 115
+
+   34 for_statement: FOR '(' assignment expression ';' assignment ')' • '{' $@3 statement_list '}'
+
+    '{'  shift, and go to state 120
+
+
+State 116
+
+    1 program: program • element
+   24 if_statement: IF '(' expression ')' '{' $@1 program • '}' ELSE '{' $@2 program '}'
+
+    IDENTIFIER     shift, and go to state 3
+    VECTOR         shift, and go to state 4
+    SET_COLOR      shift, and go to state 5
+    DRAW_VECTOR    shift, and go to state 6
+    AUXCODE_START  shift, and go to state 7
+    CROSS          shift, and go to state 8
+    FOR            shift, and go to state 9
+    IF             shift, and go to state 10
+    WHILE          shift, and go to state 11
+    AVERAGE        shift, and go to state 12
+    MAX            shift, and go to state 13
+    MIN            shift, and go to state 14
+    HISTOGRAM      shift, and go to state 15
+    PLOT           shift, and go to state 16
+    '}'            shift, and go to state 121
+
+    element          go to state 17
+    auxiliary_block  go to state 18
+    declaration      go to state 19
+    statement        go to state 20
+    assignment       go to state 21
+    set_color        go to state 22
+    draw_vector      go to state 23
+    if_statement     go to state 24
+    while_statement  go to state 25
+    visualization    go to state 26
+    function_call    go to state 27
+    for_statement    go to state 28
+
+
+State 117
+
+   25 while_statement: WHILE '(' expression ')' '{' program '}' •
+
+    $default  reduce using rule 25 (while_statement)
+
+
+State 118
+
+    8 vector_literal: '[' expression ',' expression ',' • expression ']'
+
+    IDENTIFIER  shift, and go to state 44
+    NUMBER      shift, and go to state 45
+    '-'         shift, and go to state 46
+
+    expression  go to state 122
+
+
+State 119
+
+   20 set_color: SET_COLOR '(' expression ',' expression ',' expression ')' • ';'
+
+    ';'  shift, and go to state 123
+
+
+State 120
+
+   34 for_statement: FOR '(' assignment expression ';' assignment ')' '{' • $@3 statement_list '}'
+
+    $default  reduce using rule 33 ($@3)
+
+    $@3  go to state 124
+
+
+State 121
+
+   24 if_statement: IF '(' expression ')' '{' $@1 program '}' • ELSE '{' $@2 program '}'
+
+    ELSE  shift, and go to state 125
+
+
+State 122
+
+    8 vector_literal: '[' expression ',' expression ',' expression • ']'
+   35 expression: expression • '+' expression
+   36           | expression • '-' expression
+   37           | expression • '*' expression
+   38           | expression • '/' expression
+   42           | expression • '.' expression
+
+    '+'  shift, and go to state 65
+    '-'  shift, and go to state 66
+    '*'  shift, and go to state 67
+    '/'  shift, and go to state 68
+    '.'  shift, and go to state 69
+    ']'  shift, and go to state 126
+
+
+State 123
+
+   20 set_color: SET_COLOR '(' expression ',' expression ',' expression ')' ';' •
+
+    $default  reduce using rule 20 (set_color)
+
+
+State 124
+
+   34 for_statement: FOR '(' assignment expression ';' assignment ')' '{' $@3 • statement_list '}'
+
+    IDENTIFIER   shift, and go to state 3
+    SET_COLOR    shift, and go to state 5
+    DRAW_VECTOR  shift, and go to state 6
+    CROSS        shift, and go to state 8
+    FOR          shift, and go to state 9
+    IF           shift, and go to state 10
+    WHILE        shift, and go to state 11
+    AVERAGE      shift, and go to state 12
+    MAX          shift, and go to state 13
+    MIN          shift, and go to state 14
+    HISTOGRAM    shift, and go to state 15
+    PLOT         shift, and go to state 16
+
+    statement        go to state 127
+    statement_list   go to state 128
+    assignment       go to state 21
+    set_color        go to state 22
+    draw_vector      go to state 23
+    if_statement     go to state 24
+    while_statement  go to state 25
+    visualization    go to state 26
+    function_call    go to state 27
+    for_statement    go to state 28
+
+
+State 125
+
+   24 if_statement: IF '(' expression ')' '{' $@1 program '}' ELSE • '{' $@2 program '}'
+
+    '{'  shift, and go to state 129
+
+
+State 126
+
+    8 vector_literal: '[' expression ',' expression ',' expression ']' •
+
+    $default  reduce using rule 8 (vector_literal)
+
+
+State 127
+
+   17 statement_list: statement •
+
+    $default  reduce using rule 17 (statement_list)
+
+
+State 128
+
+   18 statement_list: statement_list • statement
+   34 for_statement: FOR '(' assignment expression ';' assignment ')' '{' $@3 statement_list • '}'
+
+    IDENTIFIER   shift, and go to state 3
+    SET_COLOR    shift, and go to state 5
+    DRAW_VECTOR  shift, and go to state 6
+    CROSS        shift, and go to state 8
+    FOR          shift, and go to state 9
+    IF           shift, and go to state 10
+    WHILE        shift, and go to state 11
+    AVERAGE      shift, and go to state 12
+    MAX          shift, and go to state 13
+    MIN          shift, and go to state 14
+    HISTOGRAM    shift, and go to state 15
+    PLOT         shift, and go to state 16
+    '}'          shift, and go to state 130
+
+    statement        go to state 131
+    assignment       go to state 21
+    set_color        go to state 22
+    draw_vector      go to state 23
+    if_statement     go to state 24
+    while_statement  go to state 25
+    visualization    go to state 26
+    function_call    go to state 27
+    for_statement    go to state 28
+
+
+State 129
+
+   24 if_statement: IF '(' expression ')' '{' $@1 program '}' ELSE '{' • $@2 program '}'
+
+    $default  reduce using rule 23 ($@2)
+
+    $@2  go to state 132
+
+
+State 130
+
+   34 for_statement: FOR '(' assignment expression ';' assignment ')' '{' $@3 statement_list '}' •
+
+    $default  reduce using rule 34 (for_statement)
+
+
+State 131
+
+   18 statement_list: statement_list statement •
+
+    $default  reduce using rule 18 (statement_list)
+
+
+State 132
+
+   24 if_statement: IF '(' expression ')' '{' $@1 program '}' ELSE '{' $@2 • program '}'
+
+    $default  reduce using rule 2 (program)
+
+    program  go to state 133
+
+
+State 133
+
+    1 program: program • element
+   24 if_statement: IF '(' expression ')' '{' $@1 program '}' ELSE '{' $@2 program • '}'
+
+    IDENTIFIER     shift, and go to state 3
+    VECTOR         shift, and go to state 4
+    SET_COLOR      shift, and go to state 5
+    DRAW_VECTOR    shift, and go to state 6
+    AUXCODE_START  shift, and go to state 7
+    CROSS          shift, and go to state 8
+    FOR            shift, and go to state 9
+    IF             shift, and go to state 10
+    WHILE          shift, and go to state 11
+    AVERAGE        shift, and go to state 12
+    MAX            shift, and go to state 13
+    MIN            shift, and go to state 14
+    HISTOGRAM      shift, and go to state 15
+    PLOT           shift, and go to state 16
+    '}'            shift, and go to state 134
+
+    element          go to state 17
+    auxiliary_block  go to state 18
+    declaration      go to state 19
+    statement        go to state 20
+    assignment       go to state 21
+    set_color        go to state 22
+    draw_vector      go to state 23
+    if_statement     go to state 24
+    while_statement  go to state 25
+    visualization    go to state 26
+    function_call    go to state 27
+    for_statement    go to state 28
+
+
+State 134
+
+   24 if_statement: IF '(' expression ')' '{' $@1 program '}' ELSE '{' $@2 program '}' •
+
+    $default  reduce using rule 24 (if_statement)

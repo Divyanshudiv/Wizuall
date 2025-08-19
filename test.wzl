@@ -1,0 +1,38 @@
+vector v1 = [3, 0, 0];
+vector v2 = [0, 3, 0]; 
+vector v3 = [0, 0, 3];
+
+set_color(255, 0, 0);
+draw_vector(v1);
+
+set_color(0, 255, 0);
+draw_vector(v2); 
+
+set_color(0, 0, 255);
+draw_vector(v3);
+
+vector sum = v1 + v2;
+set_color(255, 255, 0);
+draw_vector(sum);
+
+vector diff = v1 - v3;
+set_color(255, 0, 255);
+draw_vector(diff);
+
+vector scaled1 = 1.5 * v1;
+set_color(0, 255, 255);
+draw_vector(scaled1);
+
+vector scaled2 = v2 * 2.0;
+set_color(128, 128, 0);
+draw_vector(scaled2);
+
+vector divided = v3 / 2.0;
+set_color(128, 0, 128); 
+draw_vector(divided);
+
+scalar dot1 = v1 . v2;
+
+vector final = dot1 * v2;
+set_color(128, 32, 128);
+draw_vector(final);

@@ -1,0 +1,14 @@
+{
+    "files.associations": {
+        "*.y": "c",
+        "format": "c",
+        "sstream": "c",
+        "chrono": "c",
+        "text_encoding": "c",
+        "typeinfo": "c",
+        "codegen.h": "c",
+        "any": "c",
+        "complex": "c",
+        "vector": "c"
+    }
+}
